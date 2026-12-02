@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity, Modal, ScrollView } from 'react-native';
 import Button from './Button';
 import { colors, spacing, radius, font } from '../config/theme';
@@ -28,7 +29,7 @@ export default function AmountPickerModal({ visible, value, onSelect, onClose }:
           <View style={styles.header}>
             <Text style={styles.title}>בחר כמות</Text>
             <TouchableOpacity onPress={onClose}>
-              <Text style={styles.close}>✕</Text>
+              <Ionicons name="close" size={22} color={colors.textMuted} />
             </TouchableOpacity>
           </View>
 

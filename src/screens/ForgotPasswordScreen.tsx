@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   View,
   Text,
@@ -48,11 +49,11 @@ export default function ForgotPasswordScreen({ navigation }: any) {
   if (sent) {
     return (
       <View style={styles.centered}>
-        <Text style={styles.emoji}>📬</Text>
+        <MaterialCommunityIcons name="email-fast-outline" size={50} color={colors.pinkAccent} />
         <Text style={styles.title}>שלחנו מייל</Text>
         <Text style={styles.body}>
-          אם יש חשבון עם הכתובת הזו, מחכה בה עכשיו קישור לבחירת סיסמה חדשה.
-          כדאי להציץ גם בתיקיית הספאם.
+          אם יש חשבון עם הכתובת הזו, מחכה בה עכשיו קישור לבחירת סיסמה חדשה. כדאי להציץ גם בתיקיית
+          הספאם.
         </Text>
         <Button
           label="חזרה לכניסה"
@@ -69,7 +70,7 @@ export default function ForgotPasswordScreen({ navigation }: any) {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.inner}>
-        <Text style={styles.emoji}>🔑</Text>
+        <MaterialCommunityIcons name="key-variant" size={50} color={colors.pinkAccent} />
         <Text style={styles.title}>שכחתם סיסמה</Text>
         <Text style={styles.body}>נשלח אליכם קישור לבחירת סיסמה חדשה.</Text>
 

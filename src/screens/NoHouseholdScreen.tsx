@@ -1,4 +1,5 @@
 import React from 'react';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View, Text, StyleSheet } from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import Button from '../components/Button';
@@ -12,7 +13,7 @@ export default function NoHouseholdScreen() {
   const { logout } = useAuth();
   return (
     <View style={styles.container}>
-      <Text style={styles.emoji}>🏠</Text>
+      <MaterialCommunityIcons name="home-heart" size={54} color={colors.pinkAccent} />
       <Text style={styles.title}>החשבון עדיין לא משויך למשפחה</Text>
       <Text style={styles.body}>
         צריך לשייך את החשבון הזה למשפחה לפני השימוש. פנה לאביב כדי להשלים את ההגדרה.

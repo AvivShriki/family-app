@@ -43,6 +43,8 @@ export function isActiveOn(m: Medication, date: Date): boolean {
 }
 
 let demoMeds: Medication[] = [
+  // האימוג'י כאן נשאר בכוונה: זרע הדמו מדמה רשומות שנוצרו לפני המעבר
+  // לאייקונים, וכך medIcon נבדק על הנתיב הישן בכל הרצה של הדמו.
   { id: 'm1', name: 'ויטמין D', emoji: '☀️', active: true, createdAt: 0, times: ['09:00'] },
   { id: 'm2', name: 'ברזל', emoji: '💧', active: true, createdAt: 0, dose: '0.5 מ"ל' },
 ];

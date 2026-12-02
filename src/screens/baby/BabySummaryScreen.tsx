@@ -1,8 +1,9 @@
 import React, { useMemo } from 'react';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { LOG_ICON, medIcon, IconName } from '../../config/icons';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useBabyLogs } from '../../context/BabyLogsContext';
 import { useMedications } from '../../context/MedicationsContext';
-import { BabyLog } from '../../types';
 import { colors, spacing, radius, shadow } from '../../config/theme';
 import { useBabyDate } from './BabyDateContext';
 import { fmtDuration, isSameDay } from '../../utils/dates';
@@ -36,17 +37,17 @@ export default function BabySummaryScreen() {
   // משימות היום לפי התרופות שהמשפחה הגדירה, ולא לפי רשימה קבועה
   const missions = activeToday.map((m) => ({
     id: m.id,
-    emoji: m.emoji,
+    icon: medIcon(m.emoji),
     label: m.name,
     done: logs.some((l) => l.type === 'medication' && l.medicationId === m.id),
   }));
 
-  const stats: { emoji: string; value: string; label: string; color: string }[] = [
-    { emoji: '🍼', value: String(feedings.length), label: 'ארוחות', color: colors.pink },
-    { emoji: '💧', value: `${totalMl}`, label: 'מ"ל סה"כ', color: colors.blue },
-    { emoji: '😴', value: fmtDuration(totalSleepMs), label: 'שינה', color: '#BDE0FE' },
-    { emoji: '🌙', value: String(sleeps.length), label: 'תנומות', color: '#D4C5F9' },
-    { emoji: '💩', value: String(diapers.length), label: 'חיתולים', color: '#FFF3CD' },
+  const stats: { icon: IconName; value: string; label: string; color: string }[] = [
+    { icon: LOG_ICON.feeding, value: String(feedings.length), label: 'ארוחות', color: colors.pink },
+    { icon: 'water', value: `${totalMl}`, label: 'מיליליטר סה"כ', color: colors.blue },
+    { icon: LOG_ICON.sleep, value: fmtDuration(totalSleepMs), label: 'שינה', color: '#BDE0FE' },
+    { icon: 'power-sleep', value: String(sleeps.length), label: 'תנומות', color: '#D4C5F9' },
+    { icon: LOG_ICON.diaper, value: String(diapers.length), label: 'חיתולים', color: '#FFF3CD' },
   ];
 
   return (
@@ -75,7 +76,7 @@ export default function BabySummaryScreen() {
         <View style={styles.statsGrid}>
           {stats.map((s) => (
             <View key={s.label} style={[styles.statCard, { backgroundColor: s.color }]}>
-              <Text style={styles.statEmoji}>{s.emoji}</Text>
+              <MaterialCommunityIcons name={s.icon} size={22} color={colors.text} />
               <Text style={styles.statValue}>{s.value}</Text>
               <Text style={styles.statLabel}>{s.label}</Text>
             </View>
@@ -88,7 +89,7 @@ export default function BabySummaryScreen() {
             <Text style={styles.sectionTitle}>משימות יומיות</Text>
             <View style={styles.missionsRow}>
               {missions.map((m) => (
-                <MissionTile key={m.id} done={m.done} emoji={m.emoji} label={m.label} />
+                <MissionTile key={m.id} done={m.done} icon={m.icon} label={m.label} />
               ))}
             </View>
           </View>
@@ -110,7 +111,7 @@ export default function BabySummaryScreen() {
               });
               return (
                 <View key={s.id} style={styles.sleepRow}>
-                  <Text style={styles.sleepEmoji}>😴</Text>
+                  <MaterialCommunityIcons name={LOG_ICON.sleep} size={18} color={colors.text} />
                   <Text style={styles.sleepText}>
                     {start} – {end}
                   </Text>
@@ -125,12 +126,12 @@ export default function BabySummaryScreen() {
   );
 }
 
-function MissionTile({ done, emoji, label }: { done: boolean; emoji: string; label: string }) {
+function MissionTile({ done, icon, label }: { done: boolean; icon: IconName; label: string }) {
   return (
     <View style={[styles.missionTile, done && styles.missionDone]}>
-      <Text style={styles.missionEmoji}>{emoji}</Text>
+      <MaterialCommunityIcons name={icon} size={20} color={colors.text} />
       <Text style={[styles.missionLabel, done && styles.missionLabelDone]}>{label}</Text>
-      <Text style={styles.missionStatus}>{done ? '✓ בוצע' : '— טרם בוצע'}</Text>
+      <Text style={styles.missionStatus}>{done ? 'בוצע' : 'טרם בוצע'}</Text>
     </View>
   );
 }
@@ -161,7 +162,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     ...shadow.soft,
   },
-  statEmoji: { fontSize: 24, marginBottom: 4 },
   statValue: { fontSize: 20, fontWeight: '800', color: colors.text },
   statLabel: { fontSize: 11, color: colors.textLight, marginTop: 2 },
 
@@ -199,7 +199,6 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
     ...shadow.soft,
   },
-  sleepEmoji: { fontSize: 20 },
   sleepText: { flex: 1, fontSize: 14, color: colors.text },
   sleepDur: { fontSize: 13, fontWeight: '600', color: colors.blueAccent },
 });

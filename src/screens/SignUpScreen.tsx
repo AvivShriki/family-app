@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   View,
   Text,
@@ -113,7 +114,7 @@ export default function SignUpScreen({ navigation, route }: any) {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Text style={styles.emoji}>🌸</Text>
+        <MaterialCommunityIcons name="baby-face-outline" size={52} color={colors.pinkAccent} />
         <Text style={styles.title}>{joining ? 'הצטרפות למשפחה' : 'פתיחת משפחה חדשה'}</Text>
         <Text style={styles.subtitle}>
           {joining

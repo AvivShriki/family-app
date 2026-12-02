@@ -134,7 +134,7 @@ export default function BabyDayScreen() {
           <EmptyState
             icon="journal-outline"
             title="עוד לא תיעדתם כלום ביום הזה"
-            hint="כפתור ה־+ למטה מוסיף ארוחה, שינה או חיתול 💗"
+            hint="כפתור ה־+ למטה מוסיף ארוחה, שינה או חיתול"
           />
         ) : (
           todayLogs.map((log, i) => (
@@ -176,7 +176,7 @@ function MissionChip({ done, icon, label }: { done: boolean; icon: IconName; lab
     <View style={[styles.mission, done && styles.missionDone]}>
       <MaterialCommunityIcons name={icon} size={16} color={colors.text} />
       <Text style={[styles.missionLabel, done && styles.missionLabelDone]}>{label}</Text>
-      {done && <Text style={styles.missionCheck}>✓</Text>}
+      {done && <Ionicons name="checkmark" size={15} color={colors.success} />}
     </View>
   );
 }

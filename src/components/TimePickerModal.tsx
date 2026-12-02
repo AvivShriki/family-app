@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity, Modal, ScrollView } from 'react-native';
 import Button from './Button';
 import { colors, spacing, radius } from '../config/theme';
@@ -83,8 +84,8 @@ export default function TimePickerModal({
   const [initialHour, initialMinute] = value ? value.split(':') : ['09', '00'];
   const [hour, setHour] = useState(initialHour);
   // שעה קיימת יכולה ליפול בין הצעדים (למשל 07:47) — מעגלים לאפשרות הקרובה
-  const [minute, setMinute] = useState(
-    () => MINUTES.reduce((best, m) =>
+  const [minute, setMinute] = useState(() =>
+    MINUTES.reduce((best, m) =>
       Math.abs(Number(m) - Number(initialMinute)) < Math.abs(Number(best) - Number(initialMinute))
         ? m
         : best,
@@ -103,7 +104,7 @@ export default function TimePickerModal({
           <View style={styles.header}>
             <Text style={styles.title}>בחר שעה</Text>
             <TouchableOpacity onPress={onClose}>
-              <Text style={styles.close}>✕</Text>
+              <Ionicons name="close" size={22} color={colors.textMuted} />
             </TouchableOpacity>
           </View>
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import Button from '../components/Button';
 import { previewInvite, InvitePreview } from '../services/familySetup';
 import { colors, spacing, radius, font, shadow } from '../config/theme';
@@ -43,7 +43,7 @@ export default function InviteWelcomeScreen({ navigation, route }: any) {
 
     return (
       <View style={styles.centered}>
-        <Text style={styles.emoji}>🔗</Text>
+        <MaterialCommunityIcons name="link-variant" size={50} color={colors.pinkAccent} />
         <Text style={styles.title}>הקישור כבר לא פעיל</Text>
         <Text style={styles.body}>{message}</Text>
         <Text style={styles.body}>
@@ -64,19 +64,26 @@ export default function InviteWelcomeScreen({ navigation, route }: any) {
   return (
     <View style={styles.container}>
       <View style={styles.inner}>
-        <Text style={styles.emoji}>🌸</Text>
+        <MaterialCommunityIcons
+          name="account-multiple-plus-outline"
+          size={50}
+          color={colors.pinkAccent}
+        />
         <Text style={styles.title}>ברוכים הבאים ל{family}</Text>
         <Text style={styles.lead}>הוזמנתם להצטרף לתיעוד המשותף של {family}.</Text>
 
         <View style={styles.card}>
-          <Row icon="book-outline" text="תראו את התיעוד של התינוק או התינוקת — ארוחות, שינה וחיתולים" />
+          <Row
+            icon="book-outline"
+            text="תראו את התיעוד של התינוק או התינוקת — ארוחות, שינה וחיתולים"
+          />
           <Row icon="create-outline" text="תוכלו לתעד בעצמכם, וכל מי שבמשפחה יראה את זה מיד" />
           <Row icon="lock-closed-outline" text="רק מי שבמשפחה רואה את הנתונים. אף משפחה אחרת לא." />
         </View>
 
         <Text style={styles.cta}>
-          כדי להצטרף צריך לפתוח חשבון — זה לוקח חצי דקה, ואין צורך בקוד:
-          הוא כבר שמור בקישור שלחצתם עליו.
+          כדי להצטרף צריך לפתוח חשבון — זה לוקח חצי דקה, ואין צורך בקוד: הוא כבר שמור בקישור שלחצתם
+          עליו.
         </Text>
 
         <Button

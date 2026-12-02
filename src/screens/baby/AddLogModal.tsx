@@ -284,7 +284,7 @@ export default function AddLogModal({ visible, onClose, selectedDate, editLog }:
                 style={styles.closeBtn}
                 accessibilityLabel="סגירה"
               >
-                <Text style={styles.closeText}>✕</Text>
+                <Ionicons name="close" size={22} color={colors.textMuted} />
               </TouchableOpacity>
             </View>
 
@@ -637,7 +637,7 @@ function CheckChip({
       onPress={onPress}
     >
       <View style={[styles.checkbox, checked && styles.checkboxActive]}>
-        {checked && <Text style={styles.checkmark}>✓</Text>}
+        {checked && <Ionicons name="checkmark" size={15} color={colors.pinkAccent} />}
       </View>
       <MaterialCommunityIcons name={icon} size={18} color={colors.text} />
       <Text style={[styles.checkLabel, checked && styles.checkLabelActive]}>{label}</Text>

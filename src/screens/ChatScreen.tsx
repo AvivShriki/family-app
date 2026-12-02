@@ -79,7 +79,7 @@ export default function ChatScreen() {
           <EmptyState
             icon="chatbubbles-outline"
             title="אין עדיין הודעות"
-            hint="כאן אפשר להשאיר הודעה לבן או בת הזוג, והיא תופיע להם מיד 💬"
+            hint="כאן אפשר להשאיר הודעה לבן או בת הזוג, והיא תופיע להם מיד"
           />
         ) : (
           messages.map((m, i) => (

@@ -63,7 +63,7 @@ export default function InviteScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.card}>
-        <Text style={styles.title}>הוספת בן משפחה 👨‍👩‍👧</Text>
+        <Text style={styles.title}>הוספת בן משפחה</Text>
         <Text style={styles.body}>
           שלחו את הקישור למי שתרצו שיתעד יחד אתכם. הוא נכנס לאותו תיעוד בדיוק, ורואה את כל מה שאתם
           רואים.

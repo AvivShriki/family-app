@@ -118,7 +118,7 @@ export default function BabySettingsScreen({ navigation }: any) {
             </View>
           </TouchableOpacity>
           <Text style={styles.photoHint}>
-            {photoUrl ? 'לחיצה על התמונה מחליפה אותה' : 'לחיצה מוסיפה תמונת פרופיל 📷'}
+            {photoUrl ? 'לחיצה על התמונה מחליפה אותה' : 'לחיצה מוסיפה תמונת פרופיל'}
           </Text>
           {photoUrl ? (
             <TouchableOpacity

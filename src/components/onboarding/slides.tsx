@@ -1,7 +1,8 @@
 import React from 'react';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { colors, radius, font } from '../../config/theme';
+import { LOG_ICON } from '../../config/icons';
 import MiniScreen, { MiniLogRow } from './MiniScreen';
 import TouchPulse from './TouchPulse';
 
@@ -26,20 +27,37 @@ export type Slide = {
 
 // סוגי הרישום, זהים ל-TYPES ב-AddLogModal
 const LOG_TYPES = [
-  { emoji: '🍼', label: 'ארוחה' },
-  { emoji: '😴', label: 'שינה' },
-  { emoji: '💩', label: 'חיתול' },
-  { emoji: '📝', label: 'הערה' },
+  { icon: LOG_ICON.feeding, label: 'ארוחה' },
+  { icon: LOG_ICON.sleep, label: 'שינה' },
+  { icon: LOG_ICON.diaper, label: 'חיתול' },
+  { icon: LOG_ICON.note, label: 'הערה' },
 ];
 
 /** 1 — איפה הכפתור שמתעדים בו, ואיך נראה יומן מלא */
 function SlideLog() {
   return (
     <MiniScreen title="היומן · היום" activeTab="יומן" pulseFab>
-      {/* אותם אימוג'י וצבעים כמו בשורות היומן האמיתיות */}
-      <MiniLogRow emoji="🍼" tint={colors.pink} label="ארוחה" meta="180 מ״ל" time="11:00" />
-      <MiniLogRow emoji="😴" tint={colors.blue} label="שינה" meta="1ש׳ 15ד׳" time="09:15" />
-      <MiniLogRow emoji="💩" tint={colors.creamDark} label="חיתול" meta="קקי" time="08:40" />
+      <MiniLogRow
+        icon={LOG_ICON.feeding}
+        tint={colors.pink}
+        label="ארוחה"
+        meta="180 מיליליטר"
+        time="11:00"
+      />
+      <MiniLogRow
+        icon={LOG_ICON.sleep}
+        tint={colors.blue}
+        label="שינה"
+        meta="שעה ו-15 דקות"
+        time="09:15"
+      />
+      <MiniLogRow
+        icon={LOG_ICON.diaper}
+        tint={colors.creamDark}
+        label="חיתול"
+        meta="קקי"
+        time="08:40"
+      />
     </MiniScreen>
   );
 }
@@ -51,7 +69,7 @@ function SlideChoose() {
       <View style={styles.chipRow}>
         {LOG_TYPES.map((t, i) => (
           <View key={t.label} style={[styles.chip, i === 0 && styles.chipActive]}>
-            <Text style={styles.chipEmoji}>{t.emoji}</Text>
+            <MaterialCommunityIcons name={t.icon} size={18} color={colors.text} />
             <Text style={[styles.chipLabel, i === 0 && styles.chipLabelActive]}>{t.label}</Text>
             {i === 0 ? (
               <View pointerEvents="none" style={styles.chipPulse}>
@@ -65,7 +83,7 @@ function SlideChoose() {
       <View style={styles.field}>
         <Ionicons name="water-outline" size={14} color={colors.blueAccent} />
         <Text style={styles.fieldLabel}>כמות</Text>
-        <Text style={styles.fieldValue}>180 מ״ל</Text>
+        <Text style={styles.fieldValue}>180 מיליליטר</Text>
       </View>
       <View style={styles.field}>
         <Ionicons name="time-outline" size={14} color={colors.textLight} />
@@ -114,7 +132,7 @@ function SlideFamily() {
     <MiniScreen title="הודעות למשפחה" activeTab="הגדרות" pulseOn="הגדרות">
       <View style={styles.bubbleRight}>
         <Text style={styles.bubbleName}>אמא</Text>
-        <Text style={styles.bubbleText}>אכלה טוב והלכה לישון 💤</Text>
+        <Text style={styles.bubbleText}>אכלה טוב והלכה לישון</Text>
       </View>
       <View style={styles.bubbleLeft}>
         <Text style={styles.bubbleText}>מעולה, אני מתעד את זה</Text>
@@ -184,7 +202,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chipEmoji: { fontSize: 18 },
   chipLabel: { fontSize: 9, color: colors.textMuted, marginTop: 2 },
   chipLabelActive: { color: colors.text, fontWeight: font.weight.semibold },
   field: {

@@ -48,7 +48,7 @@ export default function MedicationsScreen() {
         <EmptyState
           icon="medkit-outline"
           title="עוד לא הוגדרו תרופות או תוספים"
-          hint="אפשר להוסיף ויטמין, תוסף, או תרופה שניתנת לתקופה מוגבלת 💊"
+          hint="אפשר להוסיף ויטמין, תוסף, או תרופה שניתנת לתקופה מוגבלת"
         />
       ) : (
         medications.map((m) => {
@@ -205,7 +205,8 @@ function MedicationForm({
               onPress={() => setTimes(times.filter((x) => x !== t))}
               accessibilityLabel={`הסרת ${t}`}
             >
-              <Text style={styles.timeChipText}>{t} ✕</Text>
+              <Text style={styles.timeChipText}>{t}</Text>
+              <Ionicons name="close" size={13} color={colors.textLight} />
             </TouchableOpacity>
           ))}
           <TouchableOpacity style={styles.addTime} onPress={() => setPicker('time')}>
@@ -355,6 +356,9 @@ const styles = StyleSheet.create({
 
   timesRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: spacing.xs },
   timeChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     backgroundColor: colors.pink,
     borderRadius: radius.full,
     paddingHorizontal: spacing.md,

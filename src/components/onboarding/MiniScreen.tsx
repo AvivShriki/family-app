@@ -1,6 +1,7 @@
 import React from 'react';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { IconName } from '../../config/icons';
 import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { colors, radius, font, spacing } from '../../config/theme';
 import TouchPulse from './TouchPulse';
 
@@ -10,9 +11,6 @@ import TouchPulse from './TouchPulse';
  * בכוונה לא צילום מסך: צילום מתיישן בשקט בכל שינוי עיצוב, וגם מחייב
  * לחשוף רישומים אמיתיים של התינוקת. התוכן כאן הוא דוגמה להמחשה —
  * שעות ומינונים סבירים שממחישים איך נראה רישום, ולא נתון של אף אחד.
- *
- * הגרסה הראשונה הציגה פסים אפורים במקום תוכן. היא הייתה "נקייה" אבל
- * לא הסבירה כלום: אי אפשר היה להבין מהאיור מה האפליקציה עושה.
  */
 
 const MINI_WIDTH = 278;
@@ -83,20 +81,20 @@ export function MiniTabBar({
 /**
  * שורת רישום לדוגמה.
  *
- * אותו מבנה כמו במסך האמיתי: אימוג'י בתוך עיגול פסטל בימין, שם
+ * אותו מבנה כמו במסך האמיתי: אייקון בתוך עיגול פסטל בימין, שם
  * הרישום והפירוט לידו, והשעה בשמאל.
  *
- * האימוג'י חשוב לדיוק — גרסה קודמת החליפה אותו באייקוני Ionicons,
- * וזה נראה נקי אבל כבר לא דמה למסך שהמשתמש יפגוש.
+ * אותו אייקון בדיוק כמו ביומן, מתוך config/icons — אם שם ישתנה סוג
+ * רישום, האיור לא יישאר מאחור.
  */
 export function MiniLogRow({
-  emoji,
+  icon,
   tint,
   label,
   meta,
   time,
 }: {
-  emoji: string;
+  icon: IconName;
   tint: string;
   label: string;
   meta?: string;
@@ -105,7 +103,7 @@ export function MiniLogRow({
   return (
     <View style={styles.logRow}>
       <View style={[styles.logBadge, { backgroundColor: tint }]}>
-        <Text style={styles.logEmoji}>{emoji}</Text>
+        <MaterialCommunityIcons name={icon} size={16} color={colors.text} />
       </View>
       <View style={styles.logTexts}>
         <Text style={styles.logLabel}>{label}</Text>
@@ -192,7 +190,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  logEmoji: { fontSize: 15 },
   logTexts: { flex: 1 },
   logLabel: {
     fontSize: 12,

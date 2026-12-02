@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   View,
   Text,
@@ -41,9 +42,9 @@ export default function LoginScreen({ navigation }: any) {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.inner}>
-        <Text style={styles.emoji}>🌸</Text>
+        <MaterialCommunityIcons name="mother-heart" size={54} color={colors.pinkAccent} />
         <Text style={styles.title}>המשפחה שלנו</Text>
-        <Text style={styles.subtitle}>הכול במקום אחד 💕</Text>
+        <Text style={styles.subtitle}>הכול במקום אחד</Text>
 
         <View style={styles.card}>
           <TextInput
@@ -66,7 +67,12 @@ export default function LoginScreen({ navigation }: any) {
             textAlign="right"
           />
           {error ? <Text style={styles.errorText}>{error}</Text> : null}
-          <Button label="כניסה" onPress={handleLogin} loading={loading} style={{ marginTop: spacing.sm }} />
+          <Button
+            label="כניסה"
+            onPress={handleLogin}
+            loading={loading}
+            style={{ marginTop: spacing.sm }}
+          />
 
           <TouchableOpacity onPress={() => navigation.navigate('ForgotPassword')} hitSlop={8}>
             <Text style={styles.link}>שכחתי סיסמה</Text>

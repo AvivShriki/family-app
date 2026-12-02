@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   View,
   Text,
@@ -9,7 +10,6 @@ import {
   Platform,
   ScrollView,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
 import Button from '../components/Button';
 import { colors, spacing, radius, font, shadow } from '../config/theme';
@@ -102,7 +102,7 @@ export default function ChangePasswordScreen({ navigation }: any) {
   if (done) {
     return (
       <View style={styles.centered}>
-        <Text style={styles.doneEmoji}>🔐</Text>
+        <MaterialCommunityIcons name="shield-check-outline" size={50} color={colors.success} />
         <Text style={styles.doneTitle}>הסיסמה הוחלפה</Text>
         <Text style={styles.doneBody}>בכניסה הבאה מכל מכשיר תשתמשו בסיסמה החדשה.</Text>
         <Button

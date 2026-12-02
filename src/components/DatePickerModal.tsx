@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity, Modal } from 'react-native';
 import { colors, spacing, radius } from '../config/theme';
 
@@ -52,7 +53,7 @@ export default function DatePickerModal({ visible, value, onSelect, onClose }: P
           <View style={styles.header}>
             <Text style={styles.title}>בחר תאריך</Text>
             <TouchableOpacity onPress={onClose}>
-              <Text style={styles.close}>✕</Text>
+              <Ionicons name="close" size={22} color={colors.textMuted} />
             </TouchableOpacity>
           </View>
 
