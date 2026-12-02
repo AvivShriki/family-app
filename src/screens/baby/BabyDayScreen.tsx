@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
 import { useBabyLogs } from '../../context/BabyLogsContext';
 import { useMedications } from '../../context/MedicationsContext';
 import { getAgeText } from '../../hooks/useBabyProfile';
@@ -15,16 +15,17 @@ import { fmtTime, fmtDuration, isSameDay } from '../../utils/dates';
 import { useProfile } from '../../context/ProfileContext';
 import { breastSummary } from '../home/activity';
 import LogPhoto from './LogPhoto';
+import { LOG_ICON, FEEDING_ICON, medIcon, IconName } from '../../config/icons';
 
-const LOG_META: Record<string, { emoji: string; label: string; bg: string }> = {
-  feeding: { emoji: '🍼', label: 'ארוחה', bg: '#FADADD' },
-  sleep: { emoji: '😴', label: 'שינה', bg: '#BDE0FE' },
-  diaper: { emoji: '💩', label: 'חיתול', bg: '#FFF3CD' },
-  note: { emoji: '📝', label: 'הערה', bg: '#E8F5E9' },
-  medication: { emoji: '💊', label: 'תרופה', bg: '#FFF8DC' },
+const LOG_META: Record<string, { icon: IconName; label: string; bg: string }> = {
+  feeding: { icon: LOG_ICON.feeding, label: 'ארוחה', bg: '#FADADD' },
+  sleep: { icon: LOG_ICON.sleep, label: 'שינה', bg: '#BDE0FE' },
+  diaper: { icon: LOG_ICON.diaper, label: 'חיתול', bg: '#FFF3CD' },
+  note: { icon: LOG_ICON.note, label: 'הערה', bg: '#E8F5E9' },
+  medication: { icon: LOG_ICON.medication, label: 'תרופה', bg: '#FFF8DC' },
   // המבנה הישן, לרישומים שנכתבו לפני המעבר לרשימה
-  vitamin: { emoji: '☀️', label: 'ויטמין D', bg: '#FFF8DC' },
-  iron: { emoji: '💧', label: 'ברזל', bg: '#FFE4E1' },
+  vitamin: { icon: LOG_ICON.vitamin, label: 'ויטמין D', bg: '#FFF8DC' },
+  iron: { icon: LOG_ICON.iron, label: 'ברזל', bg: '#FFE4E1' },
 };
 
 const DIAPER_LABEL: Record<string, string> = {
@@ -67,7 +68,7 @@ export default function BabyDayScreen() {
   // משימות היום נגזרות מהתרופות הפעילות, לא מרשימה קבועה
   const missions = activeToday.map((m) => ({
     id: m.id,
-    emoji: m.emoji,
+    icon: medIcon(m.emoji),
     label: m.name,
     done: todayLogs.some((l) => l.type === 'medication' && l.medicationId === m.id),
   }));
@@ -123,7 +124,7 @@ export default function BabyDayScreen() {
         {missions.length > 0 ? (
           <View style={styles.missionsRow}>
             {missions.map((m) => (
-              <MissionChip key={m.id} done={m.done} emoji={m.emoji} label={m.label} />
+              <MissionChip key={m.id} done={m.done} icon={m.icon} label={m.label} />
             ))}
           </View>
         ) : null}
@@ -170,10 +171,10 @@ export default function BabyDayScreen() {
   );
 }
 
-function MissionChip({ done, emoji, label }: { done: boolean; emoji: string; label: string }) {
+function MissionChip({ done, icon, label }: { done: boolean; icon: IconName; label: string }) {
   return (
     <View style={[styles.mission, done && styles.missionDone]}>
-      <Text style={styles.missionEmoji}>{emoji}</Text>
+      <MaterialCommunityIcons name={icon} size={16} color={colors.text} />
       <Text style={[styles.missionLabel, done && styles.missionLabelDone]}>{label}</Text>
       {done && <Text style={styles.missionCheck}>✓</Text>}
     </View>
@@ -197,13 +198,13 @@ function TimelineItem({
 }) {
   const base = LOG_META[log.type] ?? LOG_META.note;
   // רישום תרופה מציג את שם התרופה עצמה, לא את המילה "תרופה"
-  const meta = medName ? { ...base, label: medName, emoji: medEmoji || base.emoji } : base;
-  // רישום הנקה נקרא "הנקה" ולא "ארוחה", עם אותו אימוג'י כמו בבחירה
+  const meta = medName ? { ...base, label: medName, icon: medIcon(medEmoji) } : base;
+  // רישום הנקה נקרא "הנקה" ולא "ארוחה", עם אותו אייקון כמו בבחירה
   const shown =
     log.type === 'feeding' && log.feedingMethod === 'breast'
-      ? { ...meta, label: 'הנקה', emoji: '🤱' }
+      ? { ...meta, label: 'הנקה', icon: FEEDING_ICON.breast }
       : log.type === 'feeding' && log.feedingMethod === 'solids'
-        ? { ...meta, label: 'מוצקים', emoji: '🥣' }
+        ? { ...meta, label: 'מוצקים', icon: FEEDING_ICON.solids }
         : meta;
 
   let detail = '';
@@ -234,7 +235,7 @@ function TimelineItem({
       {/* Card */}
       <View style={[styles.logCard, { borderLeftColor: meta.bg }]}>
         <View style={[styles.logIcon, { backgroundColor: meta.bg }]}>
-          <Text style={styles.logEmoji}>{shown.emoji}</Text>
+          <MaterialCommunityIcons name={shown.icon} size={21} color={colors.text} />
         </View>
         <View style={styles.logBody}>
           <Text style={styles.logTitle}>{shown.label}</Text>
@@ -303,7 +304,6 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   missionDone: { backgroundColor: colors.successSoft, borderColor: colors.success },
-  missionEmoji: { fontSize: 16 },
   missionLabel: { flex: 1, fontSize: 13, color: colors.textLight },
   missionLabelDone: { color: '#2E7D32', fontWeight: '600' },
   missionCheck: { fontSize: 14, color: '#2E7D32', fontWeight: '700' },
@@ -332,7 +332,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  logEmoji: { fontSize: 20 },
   logBody: { flex: 1 },
   logTitle: { fontSize: 15, fontWeight: '600', color: colors.text },
   logDetail: { fontSize: 12, color: colors.textLight, marginTop: 2 },

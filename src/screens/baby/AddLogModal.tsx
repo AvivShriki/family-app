@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   View,
   Text,
@@ -11,7 +12,6 @@ import {
   Platform,
   Image,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { useBabyLogs } from '../../context/BabyLogsContext';
 import { useMedications } from '../../context/MedicationsContext';
 import { useAuth } from '../../context/AuthContext';
@@ -26,6 +26,7 @@ import { useHousehold } from '../../context/HouseholdContext';
 import { pickProfileImage } from '../../utils/imagePicker';
 import { savePhoto, loadPhoto, deletePhoto } from '../../services/logPhotos';
 import { formatDuration } from '../home/activity';
+import { LOG_ICON, FEEDING_ICON, medIcon, IconName } from '../../config/icons';
 
 interface Props {
   visible: boolean;
@@ -37,11 +38,11 @@ interface Props {
 type LogType = BabyLog['type'];
 
 // סוגי הבסיס. התרופות והתוספים מגיעים מהרשימה של המשפחה ונוספים לרשת.
-const TYPES: { type: LogType; emoji: string; label: string }[] = [
-  { type: 'feeding', emoji: '🍼', label: 'ארוחה' },
-  { type: 'sleep', emoji: '😴', label: 'שינה' },
-  { type: 'diaper', emoji: '💩', label: 'חיתול' },
-  { type: 'note', emoji: '📝', label: 'הערה' },
+const TYPES: { type: LogType; icon: IconName; label: string }[] = [
+  { type: 'feeding', icon: LOG_ICON.feeding, label: 'ארוחה' },
+  { type: 'sleep', icon: LOG_ICON.sleep, label: 'שינה' },
+  { type: 'diaper', icon: LOG_ICON.diaper, label: 'חיתול' },
+  { type: 'note', icon: LOG_ICON.note, label: 'הערה' },
 ];
 
 const DIAPER_OPTIONS = [
@@ -255,7 +256,7 @@ export default function AddLogModal({ visible, onClose, selectedDate, editLog }:
 
   const selectedMed = medications.find((m) => m.id === medId);
   const typeMeta = selectedMed
-    ? { type: 'medication' as LogType, emoji: selectedMed.emoji, label: selectedMed.name }
+    ? { type: 'medication' as LogType, icon: medIcon(selectedMed.emoji), label: selectedMed.name }
     : (TYPES.find((t) => t.type === selectedType) ?? TYPES[TYPES.length - 1]);
 
   return (
@@ -276,9 +277,7 @@ export default function AddLogModal({ visible, onClose, selectedDate, editLog }:
                 <View style={{ width: 60 }} />
               )}
               <Text style={styles.title}>
-                {step === 'pick'
-                  ? 'הוסף אירוע'
-                  : `${editLog ? 'עריכת ' : ''}${typeMeta.emoji} ${typeMeta.label}`}
+                {step === 'pick' ? 'הוסף אירוע' : `${editLog ? 'עריכת ' : ''}${typeMeta.label}`}
               </Text>
               <TouchableOpacity
                 onPress={handleClose}
@@ -299,7 +298,7 @@ export default function AddLogModal({ visible, onClose, selectedDate, editLog }:
                       style={styles.typeBtn}
                       onPress={() => pickType(t.type)}
                     >
-                      <Text style={styles.typeEmoji}>{t.emoji}</Text>
+                      <MaterialCommunityIcons name={t.icon} size={24} color={colors.text} />
                       <Text style={styles.typeLabel}>{t.label}</Text>
                     </TouchableOpacity>
                   ))}
@@ -309,7 +308,11 @@ export default function AddLogModal({ visible, onClose, selectedDate, editLog }:
                       style={styles.typeBtn}
                       onPress={() => pickType('medication', m.id)}
                     >
-                      <Text style={styles.typeEmoji}>{m.emoji}</Text>
+                      <MaterialCommunityIcons
+                        name={medIcon(m.emoji)}
+                        size={24}
+                        color={colors.text}
+                      />
                       <Text style={styles.typeLabel}>{m.name}</Text>
                     </TouchableOpacity>
                   ))}
@@ -345,9 +348,9 @@ export default function AddLogModal({ visible, onClose, selectedDate, editLog }:
                       <View style={styles.methodRow}>
                         {(
                           [
-                            { key: 'bottle', emoji: '🍼', label: 'בקבוק' },
-                            { key: 'breast', emoji: '🤱', label: 'הנקה' },
-                            { key: 'solids', emoji: '🥣', label: 'מוצקים' },
+                            { key: 'bottle', icon: FEEDING_ICON.bottle, label: 'בקבוק' },
+                            { key: 'breast', icon: FEEDING_ICON.breast, label: 'הנקה' },
+                            { key: 'solids', icon: FEEDING_ICON.solids, label: 'מוצקים' },
                           ] as const
                         ).map((o) => (
                           <TouchableOpacity
@@ -357,7 +360,7 @@ export default function AddLogModal({ visible, onClose, selectedDate, editLog }:
                             accessibilityRole="radio"
                             accessibilityState={{ selected: feedingMethod === o.key }}
                           >
-                            <Text style={styles.methodEmoji}>{o.emoji}</Text>
+                            <MaterialCommunityIcons name={o.icon} size={22} color={colors.text} />
                             <Text
                               style={[
                                 styles.methodLabel,
@@ -447,7 +450,7 @@ export default function AddLogModal({ visible, onClose, selectedDate, editLog }:
                         {activeToday.map((m) => (
                           <CheckChip
                             key={m.id}
-                            emoji={m.emoji}
+                            icon={medIcon(m.emoji)}
                             label={m.name}
                             checked={givenWith.includes(m.id)}
                             onPress={() =>
@@ -618,12 +621,12 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 function CheckChip({
-  emoji,
+  icon,
   label,
   checked,
   onPress,
 }: {
-  emoji: string;
+  icon: IconName;
   label: string;
   checked: boolean;
   onPress: () => void;
@@ -636,7 +639,7 @@ function CheckChip({
       <View style={[styles.checkbox, checked && styles.checkboxActive]}>
         {checked && <Text style={styles.checkmark}>✓</Text>}
       </View>
-      <Text style={styles.checkEmoji}>{emoji}</Text>
+      <MaterialCommunityIcons name={icon} size={18} color={colors.text} />
       <Text style={[styles.checkLabel, checked && styles.checkLabelActive]}>{label}</Text>
     </TouchableOpacity>
   );
@@ -705,7 +708,6 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   methodOn: { borderColor: colors.pinkAccent, backgroundColor: colors.pink },
-  methodEmoji: { fontSize: 20 },
   methodLabel: { fontSize: 13, color: colors.textMuted },
   methodLabelOn: { color: colors.text, fontWeight: '700' },
   overlay: {
@@ -747,7 +749,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  typeEmoji: { fontSize: 30, marginBottom: spacing.xs },
   typeLabel: { fontSize: 13, color: colors.text, fontWeight: '500' },
 
   fieldWrap: { marginBottom: spacing.md },
@@ -819,7 +820,6 @@ const styles = StyleSheet.create({
   },
   checkboxActive: { backgroundColor: colors.pinkAccent, borderColor: colors.pinkAccent },
   checkmark: { color: colors.white, fontWeight: '700', fontSize: 12 },
-  checkEmoji: { fontSize: 15 },
   checkLabel: { fontSize: 13, color: colors.textLight, fontWeight: '500' },
   checkLabelActive: { color: colors.text, fontWeight: '700' },
 });

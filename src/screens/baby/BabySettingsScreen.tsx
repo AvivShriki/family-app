@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import {
   View,
   Text,
@@ -8,7 +9,6 @@ import {
   Image,
   ScrollView,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { getAgeText, BabyGender, FeedingMethod } from '../../hooks/useBabyProfile';
 import { useAuth } from '../../context/AuthContext';
 import DatePickerModal from '../../components/DatePickerModal';
@@ -17,6 +17,7 @@ import { pickProfileImage } from '../../utils/imagePicker';
 import { colors, spacing, radius, shadow } from '../../config/theme';
 import { useOnboarding } from '../../hooks/useOnboarding';
 import { useProfile } from '../../context/ProfileContext';
+import { FEEDING_ICON, IconName } from '../../config/icons';
 
 export default function BabySettingsScreen({ navigation }: any) {
   const { profile, save, words } = useProfile();
@@ -91,9 +92,7 @@ export default function BabySettingsScreen({ navigation }: any) {
     // היו נחתכות בלי שום דרך להגיע אליהן
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>
-          פרופיל {words.theBaby} {gender === 'boy' ? '💙' : '🌸'}
-        </Text>
+        <Text style={styles.cardTitle}>פרופיל {words.theBaby}</Text>
 
         {/* תמונת פרופיל — מוצגת בכל האפליקציה */}
         <View style={styles.photoSection}>
@@ -107,7 +106,11 @@ export default function BabySettingsScreen({ navigation }: any) {
               <Image source={{ uri: photoUrl }} style={styles.photo} />
             ) : (
               <View style={[styles.photo, styles.photoPlaceholder]}>
-                <Text style={styles.photoEmoji}>👶</Text>
+                <MaterialCommunityIcons
+                  name="baby-face-outline"
+                  size={44}
+                  color={colors.pinkAccent}
+                />
               </View>
             )}
             <View style={styles.photoBadge}>
@@ -175,8 +178,8 @@ export default function BabySettingsScreen({ navigation }: any) {
         <View style={styles.choiceRow}>
           {(
             [
-              { key: 'girl', label: 'תינוקת', emoji: '🌸' },
-              { key: 'boy', label: 'תינוק', emoji: '💙' },
+              { key: 'girl', label: 'תינוקת', icon: 'gender-female' as IconName },
+              { key: 'boy', label: 'תינוק', icon: 'gender-male' as IconName },
             ] as const
           ).map((o) => (
             <TouchableOpacity
@@ -190,7 +193,7 @@ export default function BabySettingsScreen({ navigation }: any) {
               accessibilityState={{ selected: gender === o.key }}
               accessibilityLabel={o.label}
             >
-              <Text style={styles.choiceEmoji}>{o.emoji}</Text>
+              <MaterialCommunityIcons name={o.icon} size={22} color={colors.text} />
               <Text style={[styles.choiceLabel, gender === o.key && styles.choiceLabelOn]}>
                 {o.label}
               </Text>
@@ -203,8 +206,8 @@ export default function BabySettingsScreen({ navigation }: any) {
         <View style={styles.choiceRow}>
           {(
             [
-              { key: 'bottle', label: 'בקבוק', emoji: '🍼' },
-              { key: 'breast', label: 'הנקה', emoji: '🤱' },
+              { key: 'bottle', label: 'בקבוק', icon: FEEDING_ICON.bottle },
+              { key: 'breast', label: 'הנקה', icon: FEEDING_ICON.breast },
             ] as const
           ).map((o) => (
             <TouchableOpacity
@@ -218,7 +221,7 @@ export default function BabySettingsScreen({ navigation }: any) {
               accessibilityState={{ selected: feeding === o.key }}
               accessibilityLabel={o.label}
             >
-              <Text style={styles.choiceEmoji}>{o.emoji}</Text>
+              <MaterialCommunityIcons name={o.icon} size={22} color={colors.text} />
               <Text style={[styles.choiceLabel, feeding === o.key && styles.choiceLabelOn]}>
                 {o.label}
               </Text>
@@ -230,7 +233,7 @@ export default function BabySettingsScreen({ navigation }: any) {
         <Button label="שמירה" onPress={onSave} disabled={!dirty || !valid} />
 
         {status === 'saved' && (
-          <Text style={styles.saved}>נשמר! הפרופיל של {profile.name} מעודכן 🌸</Text>
+          <Text style={styles.saved}>נשמר! הפרופיל של {profile.name} מעודכן</Text>
         )}
         {status === 'error' && (
           <Text style={styles.error}>השמירה לא הצליחה — בדקו את החיבור ונסו שוב</Text>
@@ -327,7 +330,6 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   choiceOn: { borderColor: colors.pinkAccent, backgroundColor: colors.pink },
-  choiceEmoji: { fontSize: 20 },
   choiceLabel: { fontSize: 13, color: colors.textMuted },
   choiceLabelOn: { color: colors.text, fontWeight: '700' },
   hint: { fontSize: 12, color: colors.textLight, marginBottom: spacing.md, textAlign: 'right' },
@@ -350,7 +352,6 @@ const styles = StyleSheet.create({
   photoSection: { alignItems: 'center', marginBottom: spacing.lg },
   photo: { width: 92, height: 92, borderRadius: 46, backgroundColor: colors.pink },
   photoPlaceholder: { alignItems: 'center', justifyContent: 'center' },
-  photoEmoji: { fontSize: 44 },
   photoBadge: {
     position: 'absolute',
     bottom: 0,

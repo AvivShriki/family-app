@@ -69,29 +69,29 @@ function CalendarWithNav({ navigation }: any) {
 export default function BabyNavigator() {
   return (
     <BabyDateProvider>
-    <Tab.Navigator
-      tabBar={(props) => (
-        <BabyTabBar
-          {...props}
-          onAddPress={() =>
-            // merge:true keeps BabyDay's current dateStr, so adding from the
-            // tab bar logs to the day being viewed instead of jumping to today
-            props.navigation.navigate({
-              name: 'BabyDay',
-              params: { openAdd: true },
-              merge: true,
-            } as never)
-          }
-        />
-      )}
-      screenOptions={{ headerShown: false }}
-      initialRouteName="BabyCalendar"
-    >
-      <Tab.Screen name="BabyCalendar" component={CalendarWithNav} />
-      <Tab.Screen name="BabyDay" component={BabyDayScreen} />
-      <Tab.Screen name="BabySummary" component={BabySummaryScreen} />
-      <Tab.Screen name="BabySettings" component={BabySettingsScreen} />
-    </Tab.Navigator>
+      <Tab.Navigator
+        tabBar={(props) => (
+          <BabyTabBar
+            {...props}
+            onAddPress={() =>
+              // merge:true keeps BabyDay's current dateStr, so adding from the
+              // tab bar logs to the day being viewed instead of jumping to today
+              props.navigation.navigate({
+                name: 'BabyDay',
+                params: { openAdd: true },
+                merge: true,
+              } as never)
+            }
+          />
+        )}
+        screenOptions={{ headerShown: false }}
+        initialRouteName="BabyCalendar"
+      >
+        <Tab.Screen name="BabyCalendar" component={CalendarWithNav} />
+        <Tab.Screen name="BabyDay" component={BabyDayScreen} />
+        <Tab.Screen name="BabySummary" component={BabySummaryScreen} />
+        <Tab.Screen name="BabySettings" component={BabySettingsScreen} />
+      </Tab.Navigator>
     </BabyDateProvider>
   );
 }

@@ -111,7 +111,7 @@ export default function AppNavigator() {
                 name="Baby"
                 component={BabyNavigator}
                 options={({ navigation }) => ({
-                  title: `מעקב ${profile.name} 👶`,
+                  title: `מעקב ${profile.name}`,
                   headerLeft: () => null,
                   headerRight: () => (
                     <TouchableOpacity
@@ -131,7 +131,7 @@ export default function AppNavigator() {
               <Stack.Screen
                 name="ChangePassword"
                 component={ChangePasswordScreen}
-                options={{ title: 'שינוי סיסמה 🔐' }}
+                options={{ title: 'שינוי סיסמה' }}
               />
               <Stack.Screen
                 name="Invite"
@@ -141,12 +141,12 @@ export default function AppNavigator() {
               <Stack.Screen
                 name="Chat"
                 component={ChatScreen}
-                options={{ title: 'הודעות למשפחה 💬' }}
+                options={{ title: 'הודעות למשפחה' }}
               />
               <Stack.Screen
                 name="Medications"
                 component={MedicationsScreen}
-                options={{ title: 'תרופות ותוספים 💊' }}
+                options={{ title: 'תרופות ותוספים' }}
               />
               <Stack.Screen
                 name="DeleteAccount"

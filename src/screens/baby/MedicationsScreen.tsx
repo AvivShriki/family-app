@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, ScrollView } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { useMedications, isActiveOn } from '../../context/MedicationsContext';
 import Button from '../../components/Button';
 import ConfirmModal from '../../components/ConfirmModal';
@@ -9,8 +9,10 @@ import TimePickerModal from '../../components/TimePickerModal';
 import EmptyState from '../../components/EmptyState';
 import { Medication } from '../../types';
 import { colors, spacing, radius, font, shadow } from '../../config/theme';
+import { MED_ICONS, medIcon, IconName } from '../../config/icons';
 
-const EMOJIS = ['💊', '☀️', '💧', '🍼', '🧴', '🌿', '💉', '🩹'];
+// הבחירה נשמרת כשם אייקון. רשומות ישנות שמרו אימוג'י, ו-medIcon
+// מתרגם אותן בתצוגה — ולכן אין צורך לגעת בנתונים של אף משפחה.
 
 const fmtDate = (d: string) => (d ? new Date(d).toLocaleDateString('he-IL') : '');
 
@@ -68,10 +70,14 @@ export default function MedicationsScreen() {
               </TouchableOpacity>
 
               <View style={{ flex: 1 }}>
-                <Text style={styles.name}>
-                  {m.emoji} {m.name}
-                </Text>
+                <Text style={styles.name}>{m.name}</Text>
                 <Text style={styles.meta}>{describe(m)}</Text>
+              </View>
+
+              {/* האייקון עבר מהשם לעיגול משלו — כך הוא נקרא כאייקון
+                  ולא כתו שנדבק לטקסט */}
+              <View style={styles.rowIcon}>
+                <MaterialCommunityIcons name={medIcon(m.emoji)} size={20} color={colors.text} />
               </View>
 
               {!activeNow ? <Text style={styles.inactive}>לא פעילה</Text> : null}
@@ -121,7 +127,7 @@ function MedicationForm({
   onCancel: () => void;
 }) {
   const [name, setName] = useState(medication?.name ?? '');
-  const [emoji, setEmoji] = useState(medication?.emoji ?? '💊');
+  const [icon, setIcon] = useState<IconName>(medIcon(medication?.emoji));
   const [dose, setDose] = useState(medication?.dose ?? '');
   const [times, setTimes] = useState<string[]>(medication?.times ?? []);
   const [startDate, setStartDate] = useState(medication?.startDate ?? '');
@@ -135,7 +141,15 @@ function MedicationForm({
     setSaving(true);
     setError('');
     try {
-      await onSave({ name: name.trim(), emoji, dose: dose.trim(), times, startDate, endDate });
+      // נשמר בשדה emoji הקיים, כדי לא לשנות את מבנה הנתונים
+      await onSave({
+        name: name.trim(),
+        emoji: icon,
+        dose: dose.trim(),
+        times,
+        startDate,
+        endDate,
+      });
     } catch (e) {
       // finally ולא רק catch: בלעדיו הכפתור נשאר תקוע על "שומר"
       console.error('שמירת התרופה נכשלה:', e);
@@ -160,14 +174,14 @@ function MedicationForm({
 
         <Text style={styles.label}>אייקון</Text>
         <View style={styles.emojiRow}>
-          {EMOJIS.map((e) => (
+          {MED_ICONS.map((e) => (
             <TouchableOpacity
               key={e}
-              style={[styles.emojiBtn, emoji === e && styles.emojiActive]}
-              onPress={() => setEmoji(e)}
+              style={[styles.emojiBtn, icon === e && styles.emojiActive]}
+              onPress={() => setIcon(e)}
               accessibilityLabel={`אייקון ${e}`}
             >
-              <Text style={styles.emojiText}>{e}</Text>
+              <MaterialCommunityIcons name={e} size={22} color={colors.text} />
             </TouchableOpacity>
           ))}
         </View>
@@ -255,6 +269,14 @@ function MedicationForm({
 }
 
 const styles = StyleSheet.create({
+  rowIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: colors.pink,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   saveError: { fontSize: 13, color: colors.danger, textAlign: 'center', marginTop: spacing.sm },
   container: { flex: 1, backgroundColor: colors.cream },
   content: { padding: spacing.md, paddingBottom: 120 },
@@ -330,7 +352,6 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   emojiActive: { borderColor: colors.pinkAccent, backgroundColor: colors.pink },
-  emojiText: { fontSize: 20 },
 
   timesRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginBottom: spacing.xs },
   timeChip: {
