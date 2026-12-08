@@ -19,13 +19,12 @@ const Tab = createBottomTabNavigator();
 // "חודש" (not "בית") so the label doesn't collide with the app's real Home.
 type TabDef = { name: string; icon: keyof typeof Ionicons.glyphMap; label: string };
 const LEFT_TABS: TabDef[] = [
-  { name: 'BabySettings', icon: 'settings-outline', label: 'הגדרות' },
+  { name: 'BabyMemories', icon: 'images-outline', label: 'זיכרונות' },
   { name: 'BabySummary', icon: 'stats-chart-outline', label: 'סיכום' },
 ];
 const RIGHT_TABS: TabDef[] = [
   { name: 'BabyDay', icon: 'book-outline', label: 'יומן יומי' },
   { name: 'BabyCalendar', icon: 'calendar-outline', label: 'חודש' },
-  { name: 'BabyMemories', icon: 'images-outline', label: 'זיכרונות' },
 ];
 
 function BabyTabBar({ state, navigation, onAddPress }: any) {
