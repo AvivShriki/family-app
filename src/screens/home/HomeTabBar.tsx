@@ -27,19 +27,19 @@ interface Props {
   onJournal: () => void;
   onAdd: () => void;
   onSummary: () => void;
-  onSettings: () => void;
+  onMemories: () => void;
 }
 
-export default function HomeTabBar({ onMonth, onJournal, onAdd, onSummary, onSettings }: Props) {
+export default function HomeTabBar({ onMonth, onJournal, onAdd, onSummary, onMemories }: Props) {
   const insets = useSafeAreaInsets();
 
-  // נפרסים משמאל לימין סביב כפתור ההוספה המרכזי
+  // נפרסים משמאל לימין סביב כפתור ההוספה המרכזי — זהה ל-BabyNavigator
   const left: Item[] = [
-    { key: 'settings', icon: 'settings-outline', label: 'הגדרות', onPress: onSettings },
+    { key: 'memories', icon: 'images-outline', label: 'זיכרונות', onPress: onMemories },
     { key: 'summary', icon: 'stats-chart-outline', label: 'סיכום', onPress: onSummary },
   ];
   const right: Item[] = [
-    { key: 'journal', icon: 'book-outline', label: 'יומן', onPress: onJournal },
+    { key: 'journal', icon: 'book-outline', label: 'יומן יומי', onPress: onJournal },
     { key: 'month', icon: 'calendar-outline', label: 'חודש', onPress: onMonth },
   ];
 
@@ -69,13 +69,14 @@ export default function HomeTabBar({ onMonth, onJournal, onAdd, onSummary, onSet
             to={0.9}
             onPress={onAdd}
             accessibilityRole="button"
-            accessibilityLabel="תיעוד חדש"
+            accessibilityLabel="הוסף תיעוד"
             style={styles.fabOuter}
           >
             <View style={styles.fab}>
               <Ionicons name="add" size={28} color={c.white} />
             </View>
           </Press>
+          <Text style={styles.fabLabel}>הוסף תיעוד</Text>
         </View>
 
         {right.map(tab)}
@@ -111,6 +112,7 @@ const styles = StyleSheet.create({
   // הכפתור יוצא מעל הסרגל, ולכן הוא צריך מקום משלו כדי לא לדחוס פריטים
   fabSlot: { width: 72, alignItems: 'center' },
   fabOuter: { width: 56, height: 56, marginTop: -28 },
+  fabLabel: { ...t.caption, color: c.roseDeep, fontWeight: '600' as const, marginTop: 2 },
   fab: {
     flex: 1,
     borderRadius: 28,

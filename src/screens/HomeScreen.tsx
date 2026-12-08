@@ -86,6 +86,7 @@ export default function HomeScreen({ navigation }: Props) {
   const goJournal = () => navigation.navigate('Baby', { screen: 'BabyDay' });
   const goSummary = () => navigation.navigate('Baby', { screen: 'BabySummary' });
   const goSettings = () => navigation.navigate('Baby', { screen: 'BabySettings' });
+  const goMemories = () => navigation.navigate('Baby', { screen: 'BabyMemories' });
   const goMonth = () => navigation.navigate('Baby', { screen: 'BabyCalendar' });
   // פתיחת חלון התיעוד ישירות, דרך הציר היומי שמחזיק אותו
   const goAdd = () => navigation.navigate('Baby', { screen: 'BabyDay', params: { openAdd: true } });
@@ -223,7 +224,7 @@ export default function HomeScreen({ navigation }: Props) {
         onJournal={goJournal}
         onAdd={goAdd}
         onSummary={goSummary}
-        onSettings={goSettings}
+        onMemories={goMemories}
       />
     </View>
   );
