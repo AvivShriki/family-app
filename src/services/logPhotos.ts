@@ -1,5 +1,5 @@
 import { doc, getDoc, setDoc, deleteDoc } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db, auth } from '../config/firebase';
 import { DEMO_MODE } from '../config/demo';
 
 /**
@@ -26,13 +26,33 @@ export async function savePhoto(householdId: string, logId: string, dataUrl: str
     demoPhotos.set(logId, dataUrl);
     return;
   }
-  await setDoc(photoDoc(householdId, logId), { dataUrl, updatedAt: Date.now() });
+  const ref = photoDoc(householdId, logId);
+  const payload = { dataUrl, updatedAt: Date.now() };
+  try {
+    await setDoc(ref, payload);
+  } catch (e: any) {
+    if (e?.code === 'permission-denied' && auth.currentUser) {
+      await auth.currentUser.getIdToken(true);
+      await setDoc(ref, payload);
+    } else {
+      throw e;
+    }
+  }
 }
 
 export async function loadPhoto(householdId: string, logId: string): Promise<string | null> {
   if (DEMO_MODE) return demoPhotos.get(logId) ?? null;
-  const snap = await getDoc(photoDoc(householdId, logId));
-  return snap.exists() ? ((snap.data().dataUrl as string) ?? null) : null;
+  try {
+    const snap = await getDoc(photoDoc(householdId, logId));
+    return snap.exists() ? ((snap.data().dataUrl as string) ?? null) : null;
+  } catch (e: any) {
+    if (e?.code === 'permission-denied' && auth.currentUser) {
+      await auth.currentUser.getIdToken(true);
+      const snap = await getDoc(photoDoc(householdId, logId));
+      return snap.exists() ? ((snap.data().dataUrl as string) ?? null) : null;
+    }
+    throw e;
+  }
 }
 
 export async function deletePhoto(householdId: string, logId: string) {

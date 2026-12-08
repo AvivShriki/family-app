@@ -10,6 +10,7 @@ import {
   Platform,
   ScrollView,
 } from 'react-native';
+import type { IconName } from '../config/icons';
 import { useAuth } from '../context/AuthContext';
 import { useHousehold } from '../context/HouseholdContext';
 import Button from '../components/Button';
@@ -56,6 +57,7 @@ export default function SignUpScreen({ navigation, route }: any) {
   const [babyName, setBabyName] = useState('');
   const [birthDate, setBirthDate] = useState('');
   const [familyName, setFamilyName] = useState('');
+  const [gender, setGender] = useState<'girl' | 'boy' | ''>('');
   const [pickerOpen, setPickerOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -97,6 +99,7 @@ export default function SignUpScreen({ navigation, route }: any) {
           name: babyName.trim(),
           birthDate,
           familyName: familyName.trim(),
+          gender: gender || undefined,
         });
       }
       await refresh();
@@ -186,6 +189,33 @@ export default function SignUpScreen({ navigation, route }: any) {
                 placeholder="לברכה בדף הבית"
                 placeholderTextColor={colors.textMuted}
               />
+
+              <Text style={styles.label}>מין התינוק</Text>
+              <View style={styles.genderRow}>
+                {(
+                  [
+                    { key: 'girl', label: 'תינוקת', icon: 'gender-female' as IconName },
+                    { key: 'boy', label: 'תינוק', icon: 'gender-male' as IconName },
+                  ] as const
+                ).map((o) => (
+                  <TouchableOpacity
+                    key={o.key}
+                    style={[styles.genderChip, gender === o.key && styles.genderChipOn]}
+                    onPress={() => setGender(o.key)}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: gender === o.key }}
+                  >
+                    <MaterialCommunityIcons
+                      name={o.icon}
+                      size={18}
+                      color={gender === o.key ? colors.pinkAccent : colors.textMuted}
+                    />
+                    <Text style={[styles.genderLabel, gender === o.key && styles.genderLabelOn]}>
+                      {o.label}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
             </>
           ) : null}
 
@@ -269,4 +299,27 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: spacing.lg,
   },
+  genderRow: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+    marginBottom: spacing.md,
+  },
+  genderChip: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.cream,
+  },
+  genderChipOn: {
+    borderColor: colors.pinkAccent,
+    backgroundColor: colors.pink,
+  },
+  genderLabel: { fontSize: font.body, color: colors.textMuted },
+  genderLabelOn: { color: colors.text, fontWeight: font.weight.semibold },
 });

@@ -406,7 +406,7 @@ export default function AddLogModal({ visible, onClose, selectedDate, editLog }:
                           accessibilityRole="button"
                           accessibilityLabel="הוספה לרשימה"
                         >
-                          <Ionicons name="add" size={20} color={colors.white} />
+                          <Text style={styles.solidAddText}>הוסף</Text>
                         </TouchableOpacity>
                       </View>
                       {solids.length > 0 && (
@@ -650,12 +650,17 @@ const styles = StyleSheet.create({
   solidAddRow: { flexDirection: 'row', gap: spacing.sm, alignItems: 'center' },
   solidInput: { flex: 1, marginBottom: 0 },
   solidAdd: {
-    width: 44,
+    paddingHorizontal: spacing.md,
     height: 44,
     borderRadius: radius.md,
     backgroundColor: colors.pinkAccent,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  solidAddText: {
+    color: colors.white,
+    fontSize: font.body,
+    fontWeight: font.weight.semibold,
   },
   solidAddOff: { opacity: 0.4 },
   solidList: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs, marginTop: spacing.sm },

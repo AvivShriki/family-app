@@ -7,6 +7,7 @@ import BabyCalendarScreen from './BabyCalendarScreen';
 import BabyDayScreen from './BabyDayScreen';
 import BabySummaryScreen from './BabySummaryScreen';
 import BabySettingsScreen from './BabySettingsScreen';
+import MemoriesScreen from './MemoriesScreen';
 import { BabyDateProvider } from './BabyDateContext';
 import { colors, spacing, radius, shadow } from '../../config/theme';
 
@@ -22,8 +23,9 @@ const LEFT_TABS: TabDef[] = [
   { name: 'BabySummary', icon: 'stats-chart-outline', label: 'סיכום' },
 ];
 const RIGHT_TABS: TabDef[] = [
-  { name: 'BabyDay', icon: 'book-outline', label: 'יומן' },
+  { name: 'BabyDay', icon: 'book-outline', label: 'יומן יומי' },
   { name: 'BabyCalendar', icon: 'calendar-outline', label: 'חודש' },
+  { name: 'BabyMemories', icon: 'images-outline', label: 'זיכרונות' },
 ];
 
 function BabyTabBar({ state, navigation, onAddPress }: any) {
@@ -46,8 +48,11 @@ function BabyTabBar({ state, navigation, onAddPress }: any) {
   return (
     <View style={[styles.tabBar, { paddingBottom: 8 + insets.bottom }]}>
       {LEFT_TABS.map(renderTab)}
-      <TouchableOpacity style={styles.fab} onPress={onAddPress}>
-        <Text style={styles.fabText}>+</Text>
+      <TouchableOpacity style={styles.fabCol} onPress={onAddPress}>
+        <View style={styles.fab}>
+          <Text style={styles.fabText}>+</Text>
+        </View>
+        <Text style={styles.fabLabel}>הוסף תיעוד</Text>
       </TouchableOpacity>
       {RIGHT_TABS.map(renderTab)}
     </View>
@@ -91,6 +96,7 @@ export default function BabyNavigator() {
         <Tab.Screen name="BabyDay" component={BabyDayScreen} />
         <Tab.Screen name="BabySummary" component={BabySummaryScreen} />
         <Tab.Screen name="BabySettings" component={BabySettingsScreen} />
+        <Tab.Screen name="BabyMemories" component={MemoriesScreen} />
       </Tab.Navigator>
     </BabyDateProvider>
   );
@@ -114,6 +120,9 @@ const styles = StyleSheet.create({
   tabItemActive: { backgroundColor: colors.pink },
   tabLabel: { fontSize: 11, color: colors.textMuted, marginTop: 3 },
   tabLabelActive: { color: colors.text, fontWeight: '600' },
+  fabCol: {
+    alignItems: 'center',
+  },
   fab: {
     width: 48,
     height: 48,
@@ -125,4 +134,5 @@ const styles = StyleSheet.create({
     ...shadow.raised,
   },
   fabText: { fontSize: 26, color: colors.white, lineHeight: 28, fontWeight: '600' },
+  fabLabel: { fontSize: 10, color: colors.pinkAccent, fontWeight: '600', marginTop: 2 },
 });

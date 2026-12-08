@@ -40,6 +40,7 @@ export async function createFamily(uid: string, email: string, profile: BabyProf
     name: profile.name,
     birthDate: profile.birthDate,
     ...(profile.familyName ? { familyName: profile.familyName } : {}),
+    ...(profile.gender ? { gender: profile.gender } : {}),
   });
 }
 

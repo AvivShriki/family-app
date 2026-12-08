@@ -26,7 +26,7 @@ const LEFT_TABS: TabDef[] = [
   { icon: 'stats-chart-outline', label: 'סיכום' },
 ];
 const RIGHT_TABS: TabDef[] = [
-  { icon: 'book-outline', label: 'יומן' },
+  { icon: 'book-outline', label: 'יומן יומי' },
   { icon: 'calendar-outline', label: 'חודש' },
 ];
 
@@ -68,10 +68,13 @@ export function MiniTabBar({
   return (
     <View style={styles.tabBar}>
       {LEFT_TABS.map(renderTab)}
-      <View style={styles.fab}>
-        <Text style={styles.fabText}>+</Text>
-        {/* לבן, לא ורוד — הכפתור עצמו ורוד והסימון היה נבלע בו */}
-        {pulseFab ? <Pulse color={colors.white} /> : null}
+      <View style={styles.fabCol}>
+        <View style={styles.fab}>
+          <Text style={styles.fabText}>+</Text>
+          {/* לבן, לא ורוד — הכפתור עצמו ורוד והסימון היה נבלע בו */}
+          {pulseFab ? <Pulse color={colors.white} /> : null}
+        </View>
+        <Text style={styles.fabMiniLabel}>הוסף</Text>
       </View>
       {RIGHT_TABS.map(renderTab)}
     </View>
@@ -239,6 +242,10 @@ const styles = StyleSheet.create({
     color: colors.pinkAccent,
     fontWeight: font.weight.semibold,
   },
+  fabCol: {
+    alignItems: 'center',
+    marginHorizontal: 3,
+  },
   fab: {
     width: 42,
     height: 42,
@@ -246,12 +253,17 @@ const styles = StyleSheet.create({
     backgroundColor: colors.pinkAccent,
     alignItems: 'center',
     justifyContent: 'center',
-    marginHorizontal: 3,
   },
   fabText: {
     color: colors.white,
     fontSize: 25,
     lineHeight: 29,
     fontWeight: font.weight.bold,
+  },
+  fabMiniLabel: {
+    fontSize: 8,
+    color: colors.pinkAccent,
+    fontWeight: font.weight.semibold,
+    marginTop: 1,
   },
 });

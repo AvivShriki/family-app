@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import {
   collection,
   query,
@@ -7,7 +7,7 @@ import {
   onSnapshot,
   addDoc,
 } from 'firebase/firestore';
-import { db } from '../config/firebase';
+import { db, auth } from '../config/firebase';
 import { useAuth } from './AuthContext';
 import { useHousehold } from './HouseholdContext';
 import { DEMO_MODE } from '../config/demo';
@@ -38,13 +38,23 @@ const MessagesContext = createContext<MessagesValue>({
 let demoMessages: FamilyMessage[] = [];
 
 export function MessagesProvider({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
+  const { user, emailVerified } = useAuth();
   const { householdId } = useHousehold();
   const [messages, setMessages] = useState<FamilyMessage[]>(DEMO_MODE ? demoMessages : []);
   const [loading, setLoading] = useState(!DEMO_MODE);
+  const [retry, setRetry] = useState(0);
+  const retried = useRef(false);
+
+  useEffect(() => {
+    retried.current = false;
+  }, [emailVerified]);
 
   useEffect(() => {
     if (DEMO_MODE || !householdId) return;
+    if (!emailVerified) {
+      setMessages([]);
+      return;
+    }
     const q = query(
       collection(db, 'households', householdId, 'messages'),
       orderBy('createdAt', 'desc'),
@@ -59,10 +69,15 @@ export function MessagesProvider({ children }: { children: React.ReactNode }) {
       },
       (err) => {
         console.error('Firestore error on "messages":', err);
-        setLoading(false);
+        if (err.code === 'permission-denied' && !retried.current && auth.currentUser) {
+          retried.current = true;
+          auth.currentUser.getIdToken(true).then(() => setRetry((n) => n + 1)).catch(() => {});
+        } else {
+          setLoading(false);
+        }
       },
     );
-  }, [householdId]);
+  }, [householdId, emailVerified, retry]);
 
   const send = async (text: string) => {
     const body = text.trim();
@@ -79,7 +94,16 @@ export function MessagesProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     if (!householdId) return;
-    await addDoc(collection(db, 'households', householdId, 'messages'), message);
+    try {
+      await addDoc(collection(db, 'households', householdId, 'messages'), message);
+    } catch (e: any) {
+      if (e?.code === 'permission-denied' && auth.currentUser) {
+        await auth.currentUser.getIdToken(true);
+        await addDoc(collection(db, 'households', householdId, 'messages'), message);
+      } else {
+        throw e;
+      }
+    }
   };
 
   return (
